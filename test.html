@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library System - Test Suite Runner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: #2d2d2d;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4ec9b0;
+        }
+
+        h1 {
+            color: #4ec9b0;
+            margin-bottom: 10px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007acc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #005a9e;
+        }
+
+        .output {
+            background: #1e1e1e;
+            border: 1px solid #3e3e3e;
+            padding: 15px;
+            border-radius: 4px;
+            max-height: 600px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .log-line {
+            margin: 2px 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .success {
+            color: #4ec9b0;
+        }
+
+        .error {
+            color: #f48771;
+        }
+
+        .warning {
+            color: #dcdcaa;
+        }
+
+        .info {
+            color: #9cdcfe;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background: #2d2d2d;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #007acc;
+        }
+
+        .summary-card.passed {
+            border-left-color: #4ec9b0;
+        }
+
+        .summary-card.failed {
+            border-left-color: #f48771;
+        }
+
+        .summary-card h3 {
+            color: #9cdcfe;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .summary-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4ec9b0;
+        }
+
+        .summary-card.failed .value {
+            color: #f48771;
+        }
+
+        .test-details {
+            background: #2d2d2d;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #dcdcaa;
+        }
+
+        .test-details.pass {
+            border-left-color: #4ec9b0;
+        }
+
+        .test-details.fail {
+            border-left-color: #f48771;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 20px;
+            background: #2d2d2d;
+            border-radius: 4px;
+            text-align: center;
+            color: #858585;
+        }
+
+        .scrollable {
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Library Management System - Test Suite</h1>
+            <p>Unit and Integration Testing for Login Module</p>
+        </header>
+
+        <div class="controls">
+            <button onclick="runTests()">▶ Run All Tests</button>
+            <button onclick="clearOutput()">🗑 Clear Output</button>
+            <button onclick="downloadReport()">⬇ Download Report</button>
+        </div>
+
+        <div class="output scrollable" id="output">
+            <div class="log-line info">Ready to run tests. Click "Run All Tests" to begin...</div>
+        </div>
+
+        <div class="summary" id="summary" style="display: none;"></div>
+
+        <footer>
+            <p>Test Framework v1.0 | Online Library Management System</p>
+            <p>Open the browser console (F12) to see detailed test output</p>
+        </footer>
+    </div>
+
+    <!-- Include login module for testing -->
+    <script src="login.js"></script>
+    <script src="tests.js"></script>
+
+    <script>
+        /**
+         * Capture console output
+         */
+        const originalLog = console.log;
+        const originalError = console.error;
+        const outputElement = document.getElementById('output');
+        let testOutput = '';
+
+        function captureLog(...args) {
+            originalLog(...args);
+            const message = args.map(arg => 
+                typeof arg === 'string' ? arg : JSON.stringify(arg, null, 2)
+            ).join(' ');
+            
+            addOutputLine(message, 'info');
+            testOutput += message + '\n';
+        }
+
+        function captureError(...args) {
+            originalError(...args);
+            const message = args.map(arg => 
+                typeof arg === 'string' ? arg : JSON.stringify(arg, null, 2)
+            ).join(' ');
+            
+            addOutputLine(message, 'error');
+            testOutput += message + '\n';
+        }
+
+        /**
+         * Add line to output display
+         */
+        function addOutputLine(message, type = 'info') {
+            const line = document.createElement('div');
+            line.className = `log-line ${type}`;
+            line.textContent = message;
+            outputElement.appendChild(line);
+            outputElement.scrollTop = outputElement.scrollHeight;
+        }
+
+        /**
+         * Clear output
+         */
+        function clearOutput() {
+            outputElement.innerHTML = '';
+            testOutput = '';
+            document.getElementById('summary').style.display = 'none';
+            addOutputLine('Output cleared. Ready for new test run.', 'info');
+        }
+
+        /**
+         * Run tests with captured output
+         */
+        function runTests() {
+            clearOutput();
+            
+            // Override console methods
+            console.log = captureLog;
+            console.error = captureError;
+
+            try {
+                const results = runAllTests();
+                displaySummary(results);
+            } catch (error) {
+                addOutputLine('Error running tests: ' + error.message, 'error');
+            } finally {
+                // Restore console methods
+                console.log = originalLog;
+                console.error = originalError;
+            }
+        }
+
+        /**
+         * Display test summary in cards
+         */
+        function displaySummary(results) {
+            const summaryDiv = document.getElementById('summary');
+            summaryDiv.innerHTML = '';
+
+            // Unit Tests Card
+            const unitCard = createSummaryCard(
+                'Unit Tests',
+                `${results.unit.passed}/${results.unit.total}`,
+                results.unit.failed === 0 ? 'passed' : 'failed'
+            );
+            summaryDiv.appendChild(unitCard);
+
+            // Integration Tests Card
+            const integCard = createSummaryCard(
+                'Integration Tests',
+                `${results.integration.passed}/${results.integration.total}`,
+                results.integration.failed === 0 ? 'passed' : 'failed'
+            );
+            summaryDiv.appendChild(integCard);
+
+            // Overall Success Rate Card
+            const overallCard = createSummaryCard(
+                'Success Rate',
+                results.overall.successRate + '%',
+                results.overall.failed === 0 ? 'passed' : 'failed'
+            );
+            summaryDiv.appendChild(overallCard);
+
+            summaryDiv.style.display = 'grid';
+        }
+
+        /**
+         * Create summary card element
+         */
+        function createSummaryCard(title, value, status) {
+            const card = document.createElement('div');
+            card.className = `summary-card ${status}`;
+            card.innerHTML = `
+                <h3>${title}</h3>
+                <div class="value">${value}</div>
+            `;
+            return card;
+        }
+
+        /**
+         * Download test report
+         */
+        function downloadReport() {
+            if (!testOutput) {
+                alert('No test results to download. Run tests first.');
+                return;
+            }
+
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + 
+                encodeURIComponent(testOutput));
+            element.setAttribute('download', 'test-report-' + new Date().toISOString() + '.txt');
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        // Show initial message
+        window.addEventListener('load', () => {
+            addOutputLine('✓ Test framework loaded successfully', 'success');
+            addOutputLine('✓ Login module loaded successfully', 'success');
+            addOutputLine('Click "Run All Tests" to begin testing', 'info');
+        });
+    </script>
+</body>
+</html>

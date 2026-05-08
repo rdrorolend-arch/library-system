@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Library Management System - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+     <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>📚 Library System</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>Welcome to Online Library Management System</h2>
+            <p>Your gateway to unlimited knowledge and resources</p>
+        </section>
+
+        <!-- Login Form Section -->
+        <section id="loginSection" class="form-container">
+            <div class="form-card">
+                <h3>User Login</h3>
+                
+                <!-- Error/Success Messages -->
+                <div id="messageContainer" class="message-container"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="login-form" novalidate>
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Enter your email"
+                            class="form-input"
+                            required
+                        >
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            class="form-input"
+                            required
+                        >
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="form-group checkbox">
+                        <input 
+                            type="checkbox" 
+                            id="rememberMe" 
+                            name="rememberMe"
+                        >
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+
+                <!-- Registration Link -->
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" id="goToRegisterLink">Register here</a></p>
+                    <p><a href="#" id="goToForgotLink">Forgot your password?</a></p>
+                </div>
+            </div>
+
+            <!-- Test Credentials Panel -->
+            <div class="test-panel">
+                <h4>Test Credentials</h4>
+                <p><strong>Email:</strong> demo@library.com</p>
+                <p><strong>Password:</strong> Demo123!</p>
+                <p><strong>Email:</strong> john@library.com</p>
+                <p><strong>Password:</strong> JohnPass123!</p>
+                <small>For testing purposes only</small>
+            </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section id="registerSection" class="form-container" style="display: none;">
+            <div class="form-card">
+                <h3>Create New Account</h3>
+                
+                <!-- Error/Success Messages -->
+                <div id="registerMessageContainer" class="message-container"></div>
+
+                <!-- Registration Form -->
+                <form id="registerForm" class="login-form" novalidate>
+                    <!-- Full Name Field -->
+                    <div class="form-group">
+                        <label for="regFullName">Full Name:</label>
+                        <input 
+                            type="text" 
+                            id="regFullName" 
+                            name="fullName" 
+                            placeholder="Enter your full name"
+                            class="form-input"
+                            required
+                        >
+                        <span class="error-message" id="fullNameError"></span>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="regEmail">Email Address:</label>
+                        <input 
+                            type="email" 
+                            id="regEmail" 
+                            name="email" 
+                            placeholder="Enter your email"
+                            class="form-input"
+                            required
+                        >
+                        <span class="error-message" id="regEmailError"></span>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="regPassword">Password:</label>
+                        <input 
+                            type="password" 
+                            id="regPassword" 
+                            name="password" 
+                            placeholder="Min 8 chars (uppercase, number, special char)"
+                            class="form-input"
+                            required
+                        >
+                        <span class="error-message" id="regPasswordError"></span>
+                    </div>
+
+                    <!-- Confirm Password Field -->
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirm Password:</label>
+                        <input 
+                            type="password" 
+                            id="regConfirmPassword" 
+                            name="confirmPassword" 
+                            placeholder="Confirm your password"
+                            class="form-input"
+                            required
+                        >
+                        <span class="error-message" id="regConfirmPasswordError"></span>
+                    </div>
+
+                    <!-- Terms Checkbox -->
+                    <div class="form-group checkbox">
+                        <input 
+                            type="checkbox" 
+                            id="agreeTerms" 
+                            name="agreeTerms"
+                            required
+                        >
+                        <label for="agreeTerms">I agree to the Terms and Conditions</label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+
+                <!-- Login Link -->
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="goToLoginLink">Login here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Password Recovery Form Section -->
+        <section id="forgotSection" class="form-container" style="display: none;">
+            <div class="form-card">
+                <h3>Reset Your Password</h3>
+                
+                <!-- Error/Success Messages -->
+                <div id="forgotMessageContainer" class="message-container"></div>
+
+                <!-- Password Recovery Form -->
+                <form id="forgotForm" class="login-form" novalidate>
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="forgotEmail">Email Address:</label>
+                        <input 
+                            type="email" 
+                            id="forgotEmail" 
+                            name="email" 
+                            placeholder="Enter your registered email"
+                            class="form-input"
+                            required
+                        >
+                        <span class="error-message" id="forgotEmailError"></span>
+                    </div>
+
+                    <!-- Info Message -->
+                    <div class="form-group">
+                        <p style="font-size: 0.9rem; color: #7f8c8d; margin-bottom: 0;">
+                            We'll send password reset instructions to your email address.
+                        </p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary">Send Reset Link</button>
+                </form>
+
+                <!-- Back to Login Link -->
+                <div class="form-footer">
+                    <p><a href="#" id="goToLoginFromForgot">Back to Login</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section (Hidden until login) -->
+        <section id="dashboard" class="dashboard" style="display: none;">
+            <div class="dashboard-header">
+                <h2>Welcome, <span id="userName"></span>!</h2>
+                <button type="button" class="btn-secondary" id="logoutBtn">Logout</button>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-card">
+                    <h3>📖 Available Books</h3>
+                    <p>Browse and search our catalog of 50,000+ books</p>
+                    <button class="btn-primary" id="viewCatalogBtn">View Catalog</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>📋 My Reservations</h3>
+                    <p>View and manage your book reservations</p>
+                    <button class="btn-primary" id="viewReservationsBtn">My Reservations</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>📕 Current Borrowings</h3>
+                    <p>Check due dates and renew your books</p>
+                    <button class="btn-primary" id="viewBooksBtn">Current Books</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>👤 Profile Settings</h3>
+                    <p>Update your account information</p>
+                    <button class="btn-primary" id="editProfileBtn">Edit Profile</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal for View Catalog -->
+        <div id="catalogModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('catalogModal')">&times;</span>
+                <h2>📖 Book Catalog</h2>
+                <div id="catalogContent">
+                    <input type="text" id="searchBooks" placeholder="Search by title, author, or ISBN..." class="form-input" style="margin-bottom: 1rem;">
+                    <div id="booksList" style="max-height: 400px; overflow-y: auto;">
+                        <div class="book-item">
+                            <h4>The Great Gatsby</h4>
+                            <p><strong>Author:</strong> F. Scott Fitzgerald</p>
+                            <p><strong>ISBN:</strong> 978-0743273565</p>
+                            <p><strong>Available Copies:</strong> 5</p>
+                            <button class="btn-primary" style="width: 100%;">Reserve Book</button>
+                        </div>
+                        <div class="book-item">
+                            <h4>To Kill a Mockingbird</h4>
+                            <p><strong>Author:</strong> Harper Lee</p>
+                            <p><strong>ISBN:</strong> 978-0061120084</p>
+                            <p><strong>Available Copies:</strong> 3</p>
+                            <button class="btn-primary" style="width: 100%;">Reserve Book</button>
+                        </div>
+                        <div class="book-item">
+                            <h4>1984</h4>
+                            <p><strong>Author:</strong> George Orwell</p>
+                            <p><strong>ISBN:</strong> 978-0451526342</p>
+                            <p><strong>Available Copies:</strong> 7</p>
+                            <button class="btn-primary" style="width: 100%;">Reserve Book</button>
+                        </div>
+                        <div class="book-item">
+                            <h4>Pride and Prejudice</h4>
+                            <p><strong>Author:</strong> Jane Austen</p>
+                            <p><strong>ISBN:</strong> 978-0141439518</p>
+                            <p><strong>Available Copies:</strong> 4</p>
+                            <button class="btn-primary" style="width: 100%;">Reserve Book</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-secondary" onclick="closeModal('catalogModal')" style="width: 100%; margin-top: 1rem;">Close</button>
+            </div>
+        </div>
+
+        <!-- Modal for My Reservations -->
+        <div id="reservationsModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('reservationsModal')">&times;</span>
+                <h2>📋 My Reservations</h2>
+                <div id="reservationsContent">
+                    <div class="reservation-item">
+                        <h4>The Hobbit</h4>
+                        <p><strong>Author:</strong> J.R.R. Tolkien</p>
+                        <p><strong>Status:</strong> <span style="color: #27ae60;">Ready for Pickup</span></p>
+                        <p><strong>Reserved on:</strong> May 5, 2026</p>
+                        <button class="btn-primary" style="width: 100%;">Pickup Book</button>
+                    </div>
+                    <div class="reservation-item">
+                        <h4>Dune</h4>
+                        <p><strong>Author:</strong> Frank Herbert</p>
+                        <p><strong>Status:</strong> <span style="color: #f39c12;">Pending (2 ahead)</span></p>
+                        <p><strong>Reserved on:</strong> May 3, 2026</p>
+                        <button class="btn-secondary" style="width: 100%;">Cancel Reservation</button>
+                    </div>
+                </div>
+                <button class="btn-secondary" onclick="closeModal('reservationsModal')" style="width: 100%; margin-top: 1rem;">Close</button>
+            </div>
+        </div>
+
+        <!-- Modal for Current Borrowings -->
+        <div id="booksModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('booksModal')">&times;</span>
+                <h2>📕 Currently Borrowed Books</h2>
+                <div id="borrowedContent">
+                    <div class="borrowed-item">
+                        <h4>The Lord of the Rings</h4>
+                        <p><strong>Author:</strong> J.R.R. Tolkien</p>
+                        <p><strong>Borrowed on:</strong> April 20, 2026</p>
+                        <p><strong>Due Date:</strong> May 10, 2026</p>
+                        <p><strong>Days Left:</strong> <span style="color: #27ae60;">2 days</span></p>
+                        <button class="btn-primary" style="width: 100%;">Renew (1 renewal left)</button>
+                    </div>
+                    <div class="borrowed-item">
+                        <h4>Harry Potter and the Sorcerer's Stone</h4>
+                        <p><strong>Author:</strong> J.K. Rowling</p>
+                        <p><strong>Borrowed on:</strong> May 2, 2026</p>
+                        <p><strong>Due Date:</strong> May 16, 2026</p>
+                        <p><strong>Days Left:</strong> <span style="color: #27ae60;">8 days</span></p>
+                        <button class="btn-primary" style="width: 100%;">Renew (2 renewals left)</button>
+                    </div>
+                </div>
+                <button class="btn-secondary" onclick="closeModal('booksModal')" style="width: 100%; margin-top: 1rem;">Close</button>
+            </div>
+        </div>
+
+        <!-- Modal for Profile Settings -->
+        <div id="profileModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal('profileModal')">&times;</span>
+                <h2>👤 Profile Settings</h2>
+                <form id="profileForm" class="login-form">
+                    <div class="form-group">
+                        <label for="profileName">Full Name:</label>
+                        <input type="text" id="profileName" class="form-input" placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email:</label>
+                        <input type="email" id="profileEmail" class="form-input" placeholder="Your email" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilePhone">Phone Number:</label>
+                        <input type="tel" id="profilePhone" class="form-input" placeholder="Your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileAddress">Address:</label>
+                        <textarea id="profileAddress" class="form-input" placeholder="Your address" rows="3"></textarea>
+                    </div>
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="profileNotifications">
+                        <label for="profileNotifications">Receive email notifications about reservations</label>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-bottom: 0.5rem;">Save Changes</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('profileModal')" style="width: 100%;">Close</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <!---footer-->
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Online Library Management System. All rights reserved.</p>
+        <p>Contact: support@library.com | Phone: 1-800-LIBRARY</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="login.js"></script>
+</body>
+</html>
