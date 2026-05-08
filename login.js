@@ -28,7 +28,7 @@ const MOCK_USERS = {
     }
 };
 
-
+// ============================================= // VALIDATION FUNCTIONS // =============================================
 
 /**
  * Email validation using RFC 5322 compliant regex pattern
